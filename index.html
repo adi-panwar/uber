@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brandBlack: "#000000",
+              brandWhite: "#FFFFFF",
+              brandGrayLight: "#F6F6F6",
+              brandGrayBorder: "#E2E2E2",
+              brandGrayText: "#AFAFAF",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      #content-ride,
+      #content-drive,
+      #content-rent {
+        display: none;
+      }
+
+      #tab-ride:checked ~ #content-ride {
+        display: block;
+      }
+      #tab-drive:checked ~ #content-drive {
+        display: block;
+      }
+      #tab-rent:checked ~ #content-rent {
+        display: block;
+      }
+
+      #tab-ride:checked ~ div label[for="tab-ride"],
+      #tab-drive:checked ~ div label[for="tab-drive"],
+      #tab-rent:checked ~ div label[for="tab-rent"] {
+        border-color: #000000;
+        color: #000000;
+        font-weight: 600;
+      }
+
+      img {
+        min-height: 40px;
+        display: block;
+      }
+
+      img:not([src]),
+      img[src=""],
+      img[src$=".png"]:not([src*="/"]),
+      img[src$=".jpg"]:not([src*="/"]) {
+        background-color: #f3f4f6;
+        border: 1px dashed #d1d5db;
+        border-radius: 0.5rem;
+        min-height: 150px;
+        position: relative;
+      }
+
+      img:not([src])::after,
+      img[src=""]::after,
+      img[src$=".png"]:not([src*="/"])::after,
+      img[src$=".jpg"]:not([src*="/"])::after {
+        content: "📂 Place images/" attr(alt) " here";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 11px;
+        font-weight: 500;
+        color: #6b7280;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 6px 12px;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased text-brandBlack bg-brandWhite pb-14">
+    <nav class="bg-black text-white relative">
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-8">
+          <h1 class="text-3xl font-medium">Uber</h1>
+
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="#">Ride</a>
+            <a href="#">Drive</a>
+            <a href="#">Business</a>
+            <div class="relative group">
+              <button class="flex items-center gap-2 text-sm font-medium py-2">
+                About
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <div
+                class="absolute top-full left-0 mt-2 w-64 bg-white text-gray-600 rounded-xl shadow-xl opacity-100 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300"
+              >
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  About us
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Our offerings
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  How Uber works
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Sustainability
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Explore
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Newsroom
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Investor relations
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="#" class="hidden lg:block">EN</a>
+          <a href="#" class="hidden lg:block">Help</a>
+
+          <a href="#" class="text-sm font-medium"> Log in </a>
+
+          <button
+            class="bg-white text-black px-5 py-2 rounded-full font-medium"
+          >
+            Sign up
+          </button>
+
+          <input type="checkbox" id="menu" class="hidden peer" />
+
+          <label for="menu" class="lg:hidden cursor-pointer text-xl">
+            <i class="fa-solid fa-bars"></i>
+          </label>
+
+          <div
+            class="hidden peer-checked:block absolute top-full left-0 w-full bg-black z-50"
+          >
+            <div class="p-6">
+              <a href="#" class="block py-4 text-xl"> Ride </a>
+
+              <a href="#" class="block py-4 text-xl"> Drive </a>
+
+              <a href="#" class="block py-4 text-xl"> Business </a>
+
+              <input
+                type="checkbox"
+                id="about-menu"
+                class="hidden peer/about"
+              />
+
+              <label
+                for="about-menu"
+                class="flex items-center justify-between py-4 text-xl cursor-pointer"
+              >
+                <span>About</span>
+
+                <i
+                  class="fa-solid fa-chevron-down text-sm transition peer-checked/about:rotate-180"
+                ></i>
+              </label>
+
+              <div
+                class="hidden peer-checked/about:block bg-white text-gray-600 rounded-xl overflow-hidden"
+              >
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  About us
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Our offerings
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  How Uber works
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Sustainability
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Explore
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Newsroom
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Investor relations
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Autonomous
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Uber Advertising
+                </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100"> Blog </a>
+
+                <a href="#" class="block px-6 py-4 hover:bg-gray-100">
+                  Careers
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="w-full">
+      <section class="bg-[#FFFFFF] py-16">
+        <div
+          class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center"
+        >
+          <div>
+            <div class="flex items-center gap-2 text-md mb-6">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Indore, IN</span>
+
+              <a href="#" class="underline text-gray-700 hover:text-black">
+                Change city
+              </a>
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-8">
+              Go anywhere with Uber
+            </h1>
+
+            <button
+              class="flex items-center gap-3 rounded-full px-6 py-4 mb-8 bg-[#E7E7E7]"
+            >
+              <i class="fa-solid fa-clock"></i>
+              Pickup now
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+
+            <div class="max-w-xl relative">
+              <div
+                class="absolute left-[24px] top-[35px] h-[72px] w-[1.5px] bg-black z-10"
+              ></div>
+
+              <div class="relative mb-3">
+                <input
+                  type="text"
+                  placeholder="Pickup location"
+                  class="w-full bg-[#E7E7E7] px-14 py-5 rounded-lg outline-none"
+                />
+
+                <i
+                  class="fa-solid fa-circle text-[10px] absolute left-5 top-1/2 -translate-y-1/2"
+                ></i>
+
+                <i
+                  class="fa-solid fa-location-arrow absolute right-5 top-1/2 -translate-y-1/2"
+                ></i>
+              </div>
+
+              <div class="relative mb-6">
+                <input
+                  type="text"
+                  placeholder="Dropoff location"
+                  class="w-full bg-[#E7E7E7] px-14 py-5 rounded-lg outline-none"
+                />
+
+                <i
+                  class="fa-regular fa-square text-[10px] absolute left-5 top-1/2 -translate-y-1/2"
+                ></i>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-6">
+                <button
+                  class="bg-black text-white px-5 py-3 rounded-lg font-medium"
+                >
+                  See prices
+                </button>
+
+                <a href="#" class="border-b border-gray-400 pb-1">
+                  Log in to see your recent activity
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex justify-center lg:justify-end">
+            <img
+              src="./images/hero_img.jpg"
+              alt="Uber Hero"
+              class="w-full max-w-[500px] rounded-lg"
+            />
+
+            <div
+              class="absolute bottom-4 left-1/2 -translate-x-1/2 md:-translate-x-[40%] w-[90%] md:w-[75%] bg-[#B97867] rounded-xl px-6 py-4 flex items-center justify-between"
+            >
+              <div>
+                <h3 class="text-white text-lg font-semibold">
+                  Ready to travel?
+                </h3>
+              </div>
+
+              <button
+                class="bg-white text-black px-4 py-3 rounded-full font-medium text-md hover:bg-gray-100 transition"
+              >
+                Schedule ahead
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-[#ffffff] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold mb-12">
+            Explore what you can do with Uber
+          </h2>
+
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Ride</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Go anywhere with Uber. Request a ride, hop in, and go.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/top_bar_rides_3d.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Reserve</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Reserve your ride in advance so you can relax on the day of
+                  your trip.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/reserve_clock.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Intercity</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Get convenient, affordable outstation cabs anytime at your
+                  door.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/intercity.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Parcel</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Uber makes same-day item delivery easier than ever.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/Courier.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Rentals</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Request a trip for a block of time and make multiple stops.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/Hourly2021.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+            <div
+              class="bg-[#ececec] rounded-xl p-6 flex justify-between items-center"
+            >
+              <div class="max-w-[60%]">
+                <h3 class="text-lg font-semibold mb-4">Bike</h3>
+
+                <p class="text-gray-700 text-[12px] mb-6">
+                  Get affordable motorbike rides in minutes at your doorstep.
+                </p>
+
+                <button class="bg-white px-5 py-3 rounded-full font-medium">
+                  Details
+                </button>
+              </div>
+
+              <img
+                src="./images/MotorcycleOrange-249-0.png"
+                alt=""
+                class="w-40 object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 class="text-4xl font-bold leading-tight mb-8">
+                Log in to see your account details
+              </h2>
+
+              <p class="text-lg mb-10 max-w-lg">
+                View past trips, tailored suggestions, support resources, and
+                more.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-8">
+                <button
+                  class="bg-black text-white px-6 py-4 rounded-md font-semibold hover:bg-neutral-800 transition"
+                >
+                  Log in to your account
+                </button>
+
+                <a href="#" class="border-gray-400 pb-1 text-lg">
+                  Create an account
+                </a>
+              </div>
+            </div>
+
+            <div class="flex justify-center lg:justify-end">
+              <img
+                src="./images/createAccount.svg"
+                alt=""
+                class="w-full max-w-[700px]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold mb-10">Plan for later</h2>
+
+          <div class="grid lg:grid-cols-[2fr_1fr] gap-8">
+            <div
+              class="bg-[#A8CFD7] rounded-2xl overflow-hidden flex flex-col lg:flex-row justify-between"
+            >
+              <div class="p-8 lg:p-12 flex-1">
+                <h3 class="text-3xl md:text-4xl font-bold leading-tight mb-12">
+                  Get your ride right <br />
+                  with Uber Reserve
+                </h3>
+
+                <h4 class="text-xl font-medium mb-4">Choose date and time</h4>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                  <div class="flex-1">
+                    <p class="text-gray-600 mb-2">Date</p>
+
+                    <div
+                      class="bg-white rounded-xl px-5 py-4 flex items-center justify-between"
+                    >
+                      <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>Jun 2</span>
+                      </div>
+
+                      <i class="fa-solid fa-chevron-down text-sm"></i>
+                    </div>
+                  </div>
+
+                  <div class="flex-1">
+                    <p class="text-gray-600 mb-2">Time</p>
+
+                    <div
+                      class="bg-white rounded-xl px-5 py-4 flex items-center justify-between"
+                    >
+                      <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>6:10 AM</span>
+                      </div>
+
+                      <i class="fa-solid fa-chevron-down text-sm"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  class="bg-black text-white w-full py-3 rounded-xl text-md font-semibold hover:bg-neutral-800 transition"
+                >
+                  Next
+                </button>
+              </div>
+
+              <div class="flex items-end justify-center">
+                <img
+                  src="./images/watch.png"
+                  alt=""
+                  class="w-full max-w-[365px]"
+                />
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-8">
+              <h3 class="text-xl font-bold mb-8">Benefits</h3>
+
+              <div class="flex gap-5 pb-6 border-b">
+                <i class="fa-solid fa-calendar text-xl mt-1"></i>
+
+                <p class="text-md leading-relaxed">
+                  Choose your exact pickup time up to 90 days in advance.
+                </p>
+              </div>
+
+              <div class="flex gap-5 py-6 border-b">
+                <i class="fa-regular fa-clock text-xl mt-1"></i>
+
+                <p class="text-md leading-relaxed">
+                  Extra wait time included to meet your ride.
+                </p>
+              </div>
+
+              <div class="flex gap-5 py-6">
+                <i class="fa-solid fa-credit-card text-xl mt-1"></i>
+
+                <p class="text-md leading-relaxed">
+                  Cancel at no charge up to 60 minutes in advance.
+                </p>
+              </div>
+
+              <a
+                href="#"
+                class="inline-block mt-6 border-b border-gray-700 text-lg"
+              >
+                See terms
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="max-w-xl">
+              <h2 class="text-2xl md:text-4xl font-bold leading-tight mb-8">
+                Planning your next getaway?
+              </h2>
+
+              <p class="text-md md:text-lg text-gray-800 leading-relaxed mb-10">
+                From weekend road trip to international destination, we've got
+                you covered. Explore transport options, points of interest, and
+                more with our new City Hub.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-8">
+                <button
+                  class="bg-black text-white px-6 py-3 rounded-full font-semibold hover:bg-neutral-800 transition flex items-center gap-3"
+                >
+                  <i class="fa-solid fa-location-dot text-lg"></i>
+
+                  <span>Indore</span>
+
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <div>
+              <img
+                src="./images/airoplane.jpg"
+                alt="Drive with Uber"
+                class="w-full rounded-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+            <div>
+              <img
+                src="./images/driver.jpg"
+                alt="Drive with Uber"
+                class="w-full rounded-2xl"
+              />
+            </div>
+
+            <div class="max-w-xl">
+              <h2 class="text-2xl md:text-4xl font-bold leading-tight mb-8">
+                Drive when you want, make what you need
+              </h2>
+
+              <p class="text-md md:text-lg text-gray-800 leading-relaxed mb-10">
+                Make money on your schedule with deliveries or rides—or both.
+                You can use your own car or choose a rental through Uber.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-8">
+                <button
+                  class="bg-black text-white px-6 py-3 rounded-xl font-semibold hover:bg-neutral-800 transition"
+                >
+                  Get started
+                </button>
+
+                <a
+                  href="#"
+                  class="border-b border-gray-400 pb-1 text-md hover:border-black transition"
+                >
+                  Already have an account? Sign in
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="max-w-xl">
+              <h2 class="text-2xl md:text-4xl font-bold leading-tight mb-8">
+                The Uber you know, reimagined for business
+              </h2>
+
+              <p class="text-md md:text-lg text-gray-800 leading-relaxed mb-10">
+                Uber for Business is a platform for managing global rides and
+                meals, and local deliveries, for companies of any size.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-8">
+                <button
+                  class="bg-black text-white px-6 py-3 rounded-xl font-semibold hover:bg-neutral-800 transition"
+                >
+                  Get started
+                </button>
+
+                <a
+                  href="#"
+                  class="border-b border-gray-400 pb-1 text-md hover:border-black transition"
+                >
+                  Check out our solutions
+                </a>
+              </div>
+            </div>
+            <div>
+              <img
+                src="./images/maul.jpg"
+                alt="Drive with Uber"
+                class="w-full rounded-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#f6f6f6] py-20">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <img
+                src="./images/celebration.jpg"
+                alt="Drive with Uber"
+                class="w-full rounded-2xl"
+              />
+            </div>
+
+            <div class="max-w-xl">
+              <h2 class="text-2xl md:text-4xl font-bold leading-tight mb-8">
+                Make money by renting out your car
+              </h2>
+
+              <p class="text-md md:text-lg text-gray-800 leading-relaxed mb-10">
+                Connect with thousands of drivers and earn more per week with
+                Uber’s free fleet management tools.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-8">
+                <button
+                  class="bg-black text-white px-6 py-3 rounded-xl font-semibold hover:bg-neutral-800 transition"
+                >
+                  Get started
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-brandGrayLight py-16 px-6 md:px-12 select-none">
+        <div class="max-w-7xl mx-auto w-full">
+          <h2 class="text-4xl font-bold tracking-tight mb-8">
+            It’s easier in the apps
+          </h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              class="bg-brandWhite p-6 rounded-xl shadow-sm hover:shadow-md hover:border-neutral-300 transition duration-300 flex flex-col sm:flex-row items-center relative group cursor-pointer"
+            >
+              <div class="flex-shrink-0 mr-0 sm:mr-6 mb-4 sm:mb-0">
+                <img
+                  src="images/uberScanner.jpg"
+                  alt="qr-ride.png"
+                  class="w-32 h-32 object-contain bg-brandGrayLight p-2 rounded-lg border border-brandGrayBorder"
+                />
+              </div>
+              <div class="text-center sm:text-left flex-grow">
+                <h3
+                  class="text-2xl font-bold mb-1.5 group-hover:text-neutral-700 transition"
+                >
+                  Download the Uber app
+                </h3>
+                <p class="text-neutral-500 text-sm leading-relaxed max-w-[85%]">
+                  Scan to download
+                </p>
+              </div>
+              <i
+                class="fa-solid fa-arrow-right absolute right-6 top-1/2 -translate-y-1/2 text-neutral-400 group-hover:text-brandBlack group-hover:translate-x-2 transition-all duration-300 text-lg hidden sm:block"
+              ></i>
+            </div>
+
+            <div
+              class="bg-brandWhite p-6 rounded-xl shadow-sm hover:shadow-md hover:border-neutral-300 transition duration-300 flex flex-col sm:flex-row items-center relative group cursor-pointer"
+            >
+              <div class="flex-shrink-0 mr-0 sm:mr-6 mb-4 sm:mb-0">
+                <img
+                  src="images/uber2scanner.jpg"
+                  alt="qr-drive.png"
+                  class="w-32 h-32 object-contain bg-brandGrayLight p-2 rounded-lg border border-brandGrayBorder"
+                />
+              </div>
+              <div class="text-center sm:text-left flex-grow">
+                <h3
+                  class="text-2xl font-bold mb-1.5 group-hover:text-neutral-700 transition"
+                >
+                  Download the Driver app
+                </h3>
+                <p class="text-neutral-500 text-sm leading-relaxed max-w-[85%]">
+                  Scan to download
+                </p>
+              </div>
+              <i
+                class="fa-solid fa-arrow-right absolute right-6 top-1/2 -translate-y-1/2 text-neutral-400 group-hover:text-brandBlack group-hover:translate-x-2 transition-all duration-300 text-lg hidden sm:block"
+              ></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-brandBlack text-brandGrayText pt-16 pb-12 px-6 md:px-12 w-full border-t border-neutral-900 select-none"
+    >
+      <div class="max-w-7xl mx-auto w-full">
+        <a
+          href="#"
+          class="text-2xl text-brandWhite font-semibold tracking-tight block hover:text-brandGrayText transition mb-6"
+          >Uber</a
+        >
+        <a
+          href="#"
+          class="text-brandWhite text-sm hover:text-brandGrayText hover:underline cursor-pointer transition mb-12 block w-fit"
+          >Visit Help Center</a
+        >
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 pb-12 text-sm">
+          <div>
+            <h4 class="text-brandWhite font-semibold text-base mb-4">
+              Company
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >About us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Our offerings</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Newsroom</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Investors</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Uber One</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-brandWhite font-semibold text-base mb-4">
+              Products
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Ride</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Drive</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Deliver</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Eat</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Uber for Business</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Uber Freight</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Gift cards</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Uber Health</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Uber Advertising</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-brandWhite font-semibold text-base mb-4">
+              Global Citizenship
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Safety</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Sustainability</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-brandWhite font-semibold text-base mb-4">Travel</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Reserve</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Airports</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="hover:text-brandWhite transition cursor-pointer"
+                  >Cities</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col lg:flex-row items-center justify-between gap-8 pb-10"
+        >
+          <div class="flex items-center gap-2">
+            <a
+              href="#"
+              aria-label="Facebook"
+              class="text-brandWhite hover:text-neutral-300 text-lg transition duration-200"
+              ><i class="fa-brands fa-square-facebook"></i
+            ></a>
+            <a
+              href="#"
+              aria-label="X (Twitter)"
+              class="text-brandWhite hover:text-neutral-300 text-lg transition duration-200"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a
+              href="#"
+              aria-label="YouTube"
+              class="text-brandWhite hover:text-neutral-300 text-lg transition duration-200"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="text-brandWhite hover:text-neutral-300 text-lg transition duration-200"
+              ><i class="fa-brands fa-linkedin"></i
+            ></a>
+            <a
+              href="#"
+              aria-label="Instagram"
+              class="text-brandWhite hover:text-neutral-300 text-lg transition duration-200"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+          <div
+            class="flex flex-wrap items-center gap-6 text-xs text-brandWhite"
+          >
+            <div
+              class="flex items-center gap-2 hover:text-neutral-300 cursor-pointer transition"
+            >
+              <i class="fa-solid fa-globe"></i> <span>English</span>
+            </div>
+            <div
+              class="flex items-center gap-2 hover:text-neutral-300 cursor-pointer transition"
+            >
+              <i class="fa-solid fa-location-dot"></i> <span>New York</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-6">
+          <img class="h-20 w-32" src="./images/google.svg" alt="" />
+          <img class="h-20 w-32" src="./images/apple.svg" alt="" />
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-neutral-900 text-xs"
+        >
+          <span class="text-neutral-500">© 2026 Uber Technologies Inc.</span>
+          <div class="flex flex-wrap items-center gap-6 text-neutral-500">
+            <a href="#" class="hover:text-brandWhite transition">Privacy</a>
+            <a href="#" class="hover:text-brandWhite transition"
+              >Accessibility</a
+            >
+            <a href="#" class="hover:text-brandWhite transition">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+  <div
+    class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-2 z-50"
+  >
+    <button
+      class="w-full bg-black text-white py-2 rounded-xl font-semibold text-md hover:bg-neutral-800 transition"
+    >
+      See prices
+    </button>
+  </div>
+</html>
